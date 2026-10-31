@@ -15,14 +15,14 @@ function Everything() {
   return (
     <section className="every-section">
       <div className="every">
-        <div className="Hero-items every-item">
+        <div className="hero-items every-item aling-items-to-center">
           <div className="glowing-box"></div>
-          <div className="Hero-items-text">
-            <h1 className="Hero-Header">{everyh1}</h1>
-            <p className="Hero-desc">{everydesc}</p>
-            <div className="Hero-buttons">
-              <button className="button-active">Catagoris</button>
-              <button className="button-unactive">About</button>
+          <div className="hero-items-text">
+            <h1 className="titles">{everyh1}</h1>
+            <p className="hero-desc desc">{everydesc}</p>
+            <div className="buttons-continer">
+              <button className="btn btn-green">Catagoris</button>
+              <button className="btn button-unactive">About</button>
             </div>
           </div>
         </div>

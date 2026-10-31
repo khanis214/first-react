@@ -1,9 +1,91 @@
-.nothing {
-  font-family: "Rajdhani", sans-serif !important;
-  font-weight: 300;
-  font-style: normal;
+:root {
+  --primary--green: #c1fa3b;
+  --primary--black: #030e08;
+  --primary--gray: #faf6f7;
+  --green: #08bd85;
 }
-/* 
+
 * {
-  outline: 1px solid red;
-} */
+  padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body,
+button {
+  font-family: "Game Of Squids", sans-serif;
+  background: black;
+  color: var(--primary--gray);
+}
+
+.aling-items-to-center {
+  display: flex;
+  align-items: center;
+}
+
+.justify-content-to-space-between {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(80deg, black 25%, transparent);
+}
+
+.overlay-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(360deg, black, transparent);
+}
+/* Description font style */
+.desc {
+  font-size: small;
+  font-family: sans-serif;
+  color: rgb(221, 221, 221);
+  font-weight: 500;
+}
+/* Unactive button style */
+.button-unactive {
+  border: none !important;
+}
+
+/* Style for badge */
+.badge {
+  padding: 4px 10px;
+  font-size: x-small;
+  color: var(--primary--green);
+  border: 1px solid var(--primary--green);
+  width: fit-content;
+  border-radius: 20px;
+}
+/* Padding for the components */
+.padding {
+  padding: 1rem 2rem;
+  margin-top: 50px;
+}
+/* adding style to the description and limiting them to 3 lines */
+.description-card {
+  width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 15px;
+}
+
+/* Titles */
+.titles {
+  font-size: 50px;
+}
+
+/* Buttons Contiener */
+.buttons-continer {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}

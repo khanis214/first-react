@@ -2,33 +2,33 @@ import "../Css/Why.css";
 
 function Why() {
   const whyItems = [
-    "Fastdelivery",
-    "Fastdelivery",
-    "Fastdelivery",
-    "Fastdelivery",
+    "All Movies",
+    "UI Design",
+    "Easy to use",
+    "Avaliable in diffrent OS",
   ];
   return (
-    <section className="Why">
-      <div className="Why-Home">
-        <div className="Why-box-half">
-          <div className="buage why-buage">
+    <section className="why padding">
+      <div className="why-home aling-items-to-center">
+        <div className="why-box-for-header">
+          <div className="badge">
             <p>Why</p>
           </div>
-          <h2 className="Why-title">Built for the long haul and you.</h2>
-          <div className="Why-buttons">
+          <h2 className="titles">Built for the long haul and you.</h2>
+          <div className="buttons-continer">
             <button className="btn btn-green">Catagoris</button>
             <button className="btn button-unactive">Learn More</button>
           </div>
         </div>
-        <div>
+        <div className="why-lists-continer-root">
           {whyItems.map((value, index) => {
             return (
-              <div className="Why-list" key={index}>
-                <div className="Why-list-box">
-                  <div className="Why-logo"></div>
-                  <div className="Why-list-text">
-                    <p className="Why-list-header">{value}</p>
-                    <p className="Why-list-desc Hero-desc">
+              <div className="why-list" key={index}>
+                <div className="why-list-continer">
+                  <div className="why-logo"></div>
+                  <div className="why-list-text">
+                    <p className="why-list-header">{value}</p>
+                    <p className="why-list-desc desc">
                       Lorem ipsum dolor sit amet consectetur adipisicing elit.
                       Culpa, quam?
                     </p>

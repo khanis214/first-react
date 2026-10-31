@@ -1,71 +1,52 @@
-.Why {
-  border-bottom: 1px solid #c1fa3b;
-  padding: 0 2rem;
+.why {
+  border-bottom: 1px solid var(--primary--green);
 }
-.Why-Home {
-  display: flex;
+.why-home {
+  justify-content: space-between;
   flex-wrap: wrap;
-
   margin-top: 100px;
-  gap: 3rem;
+  gap: 2rem;
 }
-.Why-list-box {
+
+.why-box-for-header {
+  max-width: 768px;
   display: flex;
-  gap: 1rem;
+  gap: 10px;
+  flex-direction: column;
 }
 
-.Why-box-half {
-  max-width: 1000px;
-}
-
-.Why-list-box {
-  margin-bottom: 3rem;
-}
-
-.Why-list-header {
+.why-list-header {
   font-size: medium;
 }
 
-.Why-list-desc {
+.why-list-desc {
   font-size: 10px;
 }
 
-.Why-logo {
+.why-logo {
   width: 60px;
   height: 60px;
-  background: #c1fa3b;
+  background: gray;
   border-radius: 20px;
 }
 
-.Why-list-text {
+.why-list-text {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
-.Why-list-box {
+.why-list-continer {
   display: flex;
-  align-items: normal;
+  margin-bottom: 1rem;
+  gap: 1rem;
 }
 
-.Why-title {
-  font-size: 50px;
-}
-
-.Why-buttons {
-  margin-top: 1rem;
-}
-
-.why-buage {
-  margin-top: 20px;
-}
-
-@media (max-width: 1000px) {
-  .Why-Home {
-    justify-content: left;
+@media (max-width: 768px) {
+  .why-home {
     gap: 1rem;
   }
-  .Why-title {
-    font-size: 30px;
+  .why-lists-continer-root {
+    width: 100%;
   }
 }

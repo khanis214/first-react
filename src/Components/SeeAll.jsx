@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import "../Css/SeeAll.css";
 import "../Css/Card-detial.css";
 
-import { Ahmad } from "./Ex";
+import { favoriteContext } from "./FavoriteContext";
 import { Clock } from "./SeeAllDeaile";
 import { Ruler } from "./SeeAllDeaile";
 import { Headphones } from "./SeeAllDeaile";
@@ -11,7 +11,7 @@ import defaultImg from "../assets/default.png";
 function SeeAll() {
   const [data, setData] = useState(null);
   const [dataIsLoading, setIsdataLoading] = useState(false);
-  // const [filmids, setFilmIds] = useState(null);
+
   const { filmids, setFilmIds } = useContext(Clock);
   const [demodata, setDemoData] = useState(null);
   const [demodataisloading, setDemodataisloding] = useState(false);
@@ -20,7 +20,7 @@ function SeeAll() {
   const [isPageLoading, setIsPageLoading] = useState(false);
   const genresScroll = useRef();
   const [open, setOpen] = useState(false);
-  const { favorites, setFavorites } = useContext(Ahmad);
+  const { favorites, setFavorites } = useContext(favoriteContext);
   const [moredataisloading, setMoredataisloading] = useState(false);
 
   const [computer, setComputer] = useState("");

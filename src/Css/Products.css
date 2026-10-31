@@ -4,11 +4,6 @@
   justify-content: space-between;
 }
 
-.products {
-  padding: 1rem 2rem;
-  margin-top: 50px;
-}
-
 .products-header {
   display: flex;
   flex-direction: column;
@@ -27,29 +22,17 @@
   gap: 2rem;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  width: 100%;
 }
 
-.donkey {
-  position: relative;
-}
-
-.products-card-img {
-  aspect-ratio: 2/3;
-  width: 300px;
-  background: linear-gradient(135deg, #2b2d2b, #0d0d0d);
-  border-radius: 10px;
+.products-card-continer {
   position: relative;
 }
 
 .products-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.04),
-    rgba(10, 16, 12, 0.18) 42%,
-    rgba(0, 0, 0, 0.75)
-  );
+  background: linear-gradient(360deg, rgba(0, 0, 0), transparent);
 }
 
 .products-card-text {
@@ -97,12 +80,10 @@
 
 .produtcs-button {
   position: absolute;
+  justify-content: space-between;
   top: 50%;
   left: 0;
   right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   z-index: 999;
 }
 
@@ -127,22 +108,10 @@
   border-radius: 10px;
 }
 
-.Products-title {
-  font-size: 50px;
-}
-
 .imgs-card-products {
   width: 100%;
   height: fit-content;
   border-radius: 10px;
-}
-.overview {
-  width: 100%;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .noInternet {
@@ -154,24 +123,30 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 768px) {
   .products-items {
     flex-wrap: wrap;
     gap: 1rem;
   }
-  .Products-title,
+  .titles,
   .Why-title {
     font-size: 30px;
   }
 }
 
-.products-donkey-overlay {
+.products-cards-continer {
   position: relative;
+  width: 100%;
 }
 
-.products-donkey-overlay-box {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(0, 0, 0, 0.39), transparent, black);
-  /* z-index: 9999; */
+.products-card,
+.products-card-img,
+.products-card-img img {
+  aspect-ratio: 2/3;
+  width: 300px;
+  border-radius: 10px;
+}
+
+.products-card {
+  position: relative;
 }

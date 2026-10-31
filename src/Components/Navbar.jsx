@@ -3,26 +3,26 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 function Navbar() {
-  const [number, setNumber] = useState(0);
+  const [linkIndex, setLinkIndex] = useState(0);
   const [open, setOpen] = useState(true);
+  const navContent = ["Home", "favorites", "Categoris", "About"];
 
-  const navItems = ["Home", "favorites", "Categoris", "About"];
   return (
-    <nav className="Nav">
-      <div className={open ? "Navbar" : "Navbar open"}>
-        <div className="Navbar-box">
+    <nav className="nav">
+      <div className={open ? "navbar" : "navbar open"}>
+        <div className="navbar-box aling-items-to-center">
           <div>
             <h2>Logo</h2>
           </div>
           <div>
-            <ul className="NavbarItems">
-              {navItems.map((value, index) => {
+            <ul className="navbar-items justify-content-to-space-between">
+              {navContent.map((value, index) => {
                 return (
                   <Link
-                    to={value ? `/${value}` : ""}
-                    onClick={() => setNumber(value)}
+                    to={value === "Home" ? "/" : `/${value}`}
+                    onClick={() => setLinkIndex(index)}
                     className={
-                      number === value ? "active link-design" : "link-design"
+                      linkIndex === index ? "link-design active" : "link-design"
                     }
                   >
                     {value}
@@ -31,11 +31,10 @@ function Navbar() {
               })}
             </ul>
           </div>
-          <div className="Navbar-buttons">
-            <button className="btn btn-green btn-desktop">About</button>
-
+          <div className="navbar-buttons">
+            <button className="btn btn-green ">Sign up</button>
             <div
-              className="hambargure"
+              className="hamburger"
               onClick={() => {
                 setOpen(!open);
               }}
@@ -47,12 +46,19 @@ function Navbar() {
           </div>
         </div>
         <div className="navbar-mobile">
-          <ul className="Navbar-mobile-list">
-            {navItems.map((value, index) => {
-              return <li key={index}>{value}</li>;
+          <ul className="navbar-mobile-list">
+            {navContent.map((value, index) => {
+              return (
+                <Link
+                  to={value === "Home" ? "/" : `/${value}`}
+                  className="link"
+                  key={index}
+                >
+                  {value}
+                </Link>
+              );
             })}
           </ul>
-          <button className="btn btn-green btn-mobile">Login</button>
         </div>
       </div>
     </nav>

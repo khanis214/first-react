@@ -14,25 +14,19 @@ function Catagory() {
     <>
       <section className="catagory">
         <div className="catagory-header">
-          <div className="buage-box">
-            <div className="buage">
+          <div className="justify-content-to-space-between">
+            <div className="badge">
               <p>Catagory</p>
             </div>
           </div>
-          <h2 className="catagory-h2">EXPLORE BY GENRE</h2>
+          <h2 className="titles">EXPLORE BY GENRE</h2>
         </div>
-        <div className="boxes">
+        <div className="catagory-boxes">
           {catagoryItems.map((value, index) => {
             return (
               <>
                 <Link className="catagory-link" to={`${value.id}`}>
-                  <div
-                    // style={{
-                    //   backgroundImage: `url(../assets/${value.cardName}.jpg)`,
-                    // }}
-                    className="catagory-box"
-                    key={index}
-                  >
+                  <div className="catagory-box" key={index}>
                     <h3 className="catagory-title">{value.cardName}</h3>
                     <div className="catagory-overlay"></div>
                   </div>
@@ -41,7 +35,7 @@ function Catagory() {
             );
           })}
         </div>
-        <div className="catagory-button">
+        <div className="catagory-button justify-content-to-space-between">
           <Link className="btn btn-green" to={"/seeAll"}>
             See All
           </Link>

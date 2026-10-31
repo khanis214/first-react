@@ -1,15 +1,13 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 import "../Css/Catagories-two.css";
-import { useRef } from "react";
-import { useContext } from "react";
-import { Ahmad } from "./Ex";
+import "../Css/Card-detial.css";
+import { useEffect, useState, useRef, useContext } from "react";
+import { useParams } from "react-router-dom";
+import { favoriteContext } from "./FavoriteContext";
 import { Clock } from "./SeeAllDeaile";
 import { Ruler } from "./SeeAllDeaile";
 import { Headphones } from "./SeeAllDeaile";
 import defaultImg from "../assets/default.png";
-
-import "../Css/Card-detial.css";
+import { TDMBOptions } from "./Options";
 
 function CatgTwo() {
   const [open, setOpen] = useState(false);
@@ -18,20 +16,20 @@ function CatgTwo() {
   const [isLoading, setIsLoading] = useState(false);
   const [isAppear, setIsAppear] = useState(false);
   const [page, setPage] = useState(1);
-  const { favorites, setFavorites } = useContext(Ahmad);
+  const { favorites, setFavorites } = useContext(favoriteContext);
   const { filmids, setFilmIds } = useContext(Clock);
   const { moreFilm, setMoreFilm } = useContext(Ruler);
-  const [computer, setComputer] = useState();
   const { film, setFilm } = useContext(Headphones);
-
+  const options = useContext(TDMBOptions);
   const box = useRef(null);
   const { id } = useParams();
-
   const hours = Math.floor((film?.runtime || 0) / 60);
   const minutes = (film?.runtime || 0) % 60;
+  // UseEffect
   useEffect(() => {
     localStorage.setItem("favorites", JSON.stringify(favorites));
   }, [favorites]);
+
   useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden";
@@ -40,14 +38,6 @@ function CatgTwo() {
     }
   }, [open]);
 
-  const options = {
-    method: "GET",
-    headers: {
-      accept: "application/json",
-      Authorization:
-        "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJjNTZmMWUyMmQ5N2M0OTY4ZTFkNGE1OWI3Y2JhMmE4NSIsIm5iZiI6MTc5MDg2MjU1Ni4wODcwMDAxLCJzdWIiOiI2YWJlNjRkY2M0ZTMxNDZhMjk2NTZiYWEiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.QuFwMrtz8k6rB0m9GFIAftpR_FjHHL_csSX32axW14o",
-    },
-  };
   useEffect(() => {
     Requesting();
     Moredata();
@@ -69,8 +59,6 @@ function CatgTwo() {
       setMoredataisloading(false);
     }
   }
-  console.log(film);
-  console.log(moreFilm);
   async function Moredata() {
     setMoredataisloading(true);
     try {
@@ -88,7 +76,6 @@ function CatgTwo() {
     }
   }
 
-  // console.log(film);
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       if (gener) {
@@ -135,38 +122,6 @@ function CatgTwo() {
     }
   }
 
-  // async function request() {
-  //   try {
-  //     setIsLoading(true);
-  //     const data = await fetch(
-  //       `https://api.themoviedb.org/3/discover/movie?with_genres=${id}`,
-  //       options,
-  //     );
-  //     const datajson = await data.json();
-  //     console.log(datajson);
-  //     setGener(datajson);
-  //   } catch (error) {
-  //     console.log(error);
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // }
-
-  // async function scrollrequest() {
-  //   const data = await fetch(
-  //     `https://api.themoviedb.org/3/discover/movie?with_genres=${id}&page=${page}`,
-  //     options,
-  //   );
-  //   const datajson = await data.json();
-  //   setGener(datajson);
-  // }
-
-  // console.log(gener);
-
-  // useEffect(() => {
-  //   scrollrequest();
-  // }, [page]);
-
   useEffect(() => {
     request();
   }, [page]);
@@ -201,30 +156,29 @@ function CatgTwo() {
                         }
                       });
                       console.log(favorites);
-                      const ahmad = JSON.parse(
+                      const gettingItemsFromLocalStorage = JSON.parse(
                         localStorage.getItem("favorites"),
                       );
-                      console.log(ahmad);
+                      console.log(gettingItemsFromLocalStorage);
                     }}
                   >
                     F
                   </button>
                 </div>
-                <div className="for-demo">
+                <div>
                   <div className="seeAll-card-desc">
                     <p>{value.original_title}</p>
                     <div>
                       <p>{value.original_language}</p>
-                      <p className="buage">{value.vote_average}</p>
+                      <p className="badge">{value.vote_average}</p>
                     </div>
                   </div>
                   <button
                     onClick={() => {
                       setFilmIds(value.id);
-                      console.log(computer);
                       setOpen(!open);
                     }}
-                    className="button-box "
+                    className="buttons-continer"
                   >
                     More
                   </button>
