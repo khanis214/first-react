@@ -19,7 +19,7 @@ function App() {
     <SeeAllDetials>
       <Example>
         <GetOptions>
-          <BrowserRouter>
+          <BrowserRouter basename="/first-react">
             <Navbar />
             <Routes>
               <Route
@@ -34,7 +34,6 @@ function App() {
                   </>
                 }
               />
-
               <Route path="/:id" element={<CatgTwo />} />
               <Route path="/seeAll" element={<SeeAll />} />
               <Route path="/favorites" element={<Favorites />}></Route>
