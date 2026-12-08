@@ -56,3 +56,8 @@
 .favorite-button.hello {
   background: #c1fa3b;
 }
+
+.for-demo-only {
+  position: absolute;
+  inset: 0;
+}

@@ -165,7 +165,7 @@ function CatgTwo() {
                     F
                   </button>
                 </div>
-                <div>
+                {/* <div className="for-demo-only">
                   <div className="seeAll-card-desc">
                     <p>{value.original_title}</p>
                     <div>
@@ -182,8 +182,8 @@ function CatgTwo() {
                   >
                     More
                   </button>
-                </div>
-                <div className="seeAll-card-overlay"></div>
+                </div> */}
+                {/* <div className="seeAll-card-overlay"></div> */}
               </div>
             </div>
           );

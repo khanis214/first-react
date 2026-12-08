@@ -93,7 +93,7 @@
 }
 
 .seeAll-card {
-  position: relative;
+  /* position: relative; */
   border-radius: 20px;
 }
 
@@ -120,6 +120,7 @@
 }
 
 .seeAll-card-desc {
+  position: absolute;
   bottom: 10px;
   display: flex;
   justify-content: space-between;
@@ -129,6 +130,7 @@
   font-size: 14px;
   text-transform: uppercase;
   transition: 0.5s ease;
+  z-index: 999;
 }
 
 .seeAll-card-title {
@@ -188,6 +190,10 @@
 .seeAll-card-overlay,
 .seeAll-cards-img {
   border-radius: 20px;
+}
+
+.seeAll-cards-img {
+  position: relative;
 }
 
 .button-box {
